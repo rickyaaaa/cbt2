@@ -1,29 +1,43 @@
 @import "tailwindcss";
 
+@custom-variant classic (&:where([data-theme="classic"] *));
+@custom-variant modern (&:where([data-theme="modern"] *));
+
 :root,
 [data-theme="classic"] {
-  --background: #f6f8fb;
-  --backdrop: #e6eaf0;
+  --background: #f9fafb;
+  --backdrop: #f9fafb;
   --card: #ffffff;
-  --foreground: #16202e;
-  --muted: #eef2f7;
-  --muted-foreground: #5a6678;
-  --primary: #1d6fe8;
-  --primary-strong: #1557bd;
-  --primary-soft: #e8f1fe;
+  --foreground: #111827;
+  --muted: #f3f4f6;
+  --muted-foreground: #4b5563;
+  --primary: #4781b0;
+  --primary-strong: #356692;
+  --primary-deep: #2c5378;
+  --primary-soft: #e8eef6;
+  --primary-tint: #f4f7fb;
   --primary-foreground: #ffffff;
   --accent: #f59e0b;
-  --accent-soft: #fef3dc;
+  --accent-soft: #fef3c7;
   --accent-foreground: #3d2600;
   --success: #15803d;
   --success-soft: #e4f5ea;
-  --danger: #c52a2a;
+  --danger: #b91c1c;
   --danger-soft: #fdeaea;
-  --border: #e3e8ef;
-  --radius: 14px;
-  --control-radius: 10px;
-  --card-shadow: 0 1px 2px rgb(22 32 46 / 0.05), 0 4px 12px rgb(22 32 46 / 0.04);
-  --font-app: var(--font-inter);
+  --border: #e5e7eb;
+  --radius: 12px;
+  --control-radius: 8px;
+  --card-shadow: none;
+  --font-app: var(--font-jakarta);
+  /* Di desktop Classic melebar dengan sidebar; Modern tetap selebar HP. */
+  --app-max: 1280px;
+  --focus-max: 560px;
+  --header-h: 0px;
+}
+
+@media (min-width: 64rem) {
+  :root,
+  [data-theme="classic"] { --header-h: 64px; }
 }
 
 [data-theme="modern"] {
@@ -34,15 +48,21 @@
   --muted-foreground: #53625b;
   --primary: #0e6b56;
   --primary-strong: #0a4f40;
+  --primary-deep: #0a4f40;
   --primary-soft: #e0efe8;
+  --primary-tint: #e0efe8;
   --accent: #e9b949;
   --accent-soft: #fbf1d6;
   --accent-foreground: #33260a;
+  --danger: #c52a2a;
   --border: #d5ddd4;
   --radius: 20px;
   --control-radius: 999px;
   --card-shadow: none;
   --font-app: var(--font-jakarta);
+  --app-max: 480px;
+  --focus-max: 480px;
+  --header-h: 64px;
 }
 
 @theme inline {
@@ -54,7 +74,9 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-primary: var(--primary);
   --color-primary-strong: var(--primary-strong);
+  --color-primary-deep: var(--primary-deep);
   --color-primary-soft: var(--primary-soft);
+  --color-primary-tint: var(--primary-tint);
   --color-primary-foreground: var(--primary-foreground);
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
@@ -85,7 +107,14 @@
 
 @utility app-width {
   width: 100%;
-  max-width: 480px;
+  max-width: var(--app-max);
+  margin-inline: auto;
+}
+
+/* Layar satu tugas: ujian, onboarding, dan form. */
+@utility focus-width {
+  width: 100%;
+  max-width: var(--focus-max);
   margin-inline: auto;
 }
 

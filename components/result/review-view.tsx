@@ -80,7 +80,7 @@ function Review({ attempt, tryout }: { attempt: Attempt; tryout: Tryout }) {
   return (
     <>
       <PageTitle title="Pembahasan" text={tryout.name} back={`/result/${attempt.id}`} />
-      <div role="group" aria-label="Filter soal" className="no-scrollbar sticky top-16 z-10 -mx-4 flex gap-2 overflow-x-auto bg-background px-4 py-2">
+      <div role="group" aria-label="Filter soal" className="no-scrollbar sticky top-(--header-h) z-10 -mx-4 flex gap-2 overflow-x-auto bg-background px-4 py-2 classic:lg:mx-0 classic:lg:px-0">
         {filters.map((f) => (
           <button key={f} type="button" aria-pressed={filter === f} onClick={() => setFilter(f)}
             className={cn("min-h-11 shrink-0 rounded-full border bg-card px-4 text-sm font-semibold", filter === f && "border-primary bg-primary-soft text-primary-strong")}>

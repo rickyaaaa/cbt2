@@ -15,7 +15,9 @@ export default async function CheckoutPage({ params }: { params: Promise<{ paket
   if (!pkg) notFound();
   return (
     <RequireAuth>
-      <Suspense fallback={<Skeleton className="h-64" />}><Checkout pkg={pkg} /></Suspense>
+      <div className="classic:lg:max-w-2xl">
+        <Suspense fallback={<Skeleton className="h-64" />}><Checkout pkg={pkg} /></Suspense>
+      </div>
     </RequireAuth>
   );
 }

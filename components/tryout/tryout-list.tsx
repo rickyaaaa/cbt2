@@ -23,7 +23,7 @@ export function TryoutList() {
       </TabsList>
       {tryoutCategories.map((c) => (
         <TabsContent key={c} value={c}>
-          <ul className="space-y-3">
+          <ul className="space-y-3 classic:lg:grid classic:lg:grid-cols-2 classic:lg:gap-3 classic:lg:space-y-0">
             {tryouts.filter((t) => t.category === c).map((t) => {
               const locked = t.premium && !premium;
               return (

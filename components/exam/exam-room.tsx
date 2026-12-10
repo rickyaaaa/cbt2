@@ -105,7 +105,7 @@ function ExamSession({ tryout, attempt }: { tryout: Tryout; attempt: Attempt }) 
   };
 
   return (
-    <div className="flex min-h-dvh flex-col">
+    <div className="focus-width flex min-h-dvh flex-col">
       <header className="sticky top-0 z-20 flex h-16 items-center gap-2 border-b bg-card px-4">
         <p className="line-clamp-2 min-w-0 flex-1 text-xs leading-tight font-bold min-[420px]:text-sm">{tryout.name}</p>
         <p
@@ -199,7 +199,7 @@ function ExamSession({ tryout, attempt }: { tryout: Tryout; attempt: Attempt }) 
       </main>
 
       <footer className="fixed inset-x-0 bottom-0 z-20">
-        <div className="app-width grid grid-cols-3 gap-2 border-t bg-card p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
+        <div className="focus-width grid grid-cols-3 gap-2 border-t bg-card p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
           <Button variant="outline" className="gap-1 px-2 text-xs min-[400px]:text-sm" disabled={current === 0} onClick={() => move(current - 1)}>
             <ChevronLeft aria-hidden />Sebelumnya
           </Button>

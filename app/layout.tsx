@@ -1,11 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import { ThemeSync } from "@/components/theme-sync";
 import { site } from "@/config/site";
 import { APP_STORAGE_KEY } from "@/lib/store/storage-key";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta" });
 
 export const metadata: Metadata = {
@@ -29,7 +28,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="id"
       data-theme="classic"
-      className={`${inter.variable} ${jakarta.variable}`}
+      className={jakarta.variable}
       suppressHydrationWarning
     >
       <head>

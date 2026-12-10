@@ -3,8 +3,10 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, Check } from "lucide-react";
+import { ClassicIntro } from "@/components/classic/classic-intro";
 import { StudyIllustration } from "@/components/auth/study-illustration";
 import { BrandLogo } from "@/components/shell/brand-logo";
+import { ThemeSwitch } from "@/components/theme-switch";
 import { Button } from "@/components/ui/button";
 import { site } from "@/config/site";
 import { agencies } from "@/lib/mock/home";
@@ -60,28 +62,33 @@ export function WelcomeFlow() {
 
   if (view === "intro") {
     return (
-      <main className="flex min-h-dvh flex-col px-6 py-8">
-        <div className="flex flex-1 flex-col items-center justify-center gap-6 text-center">
-          <BrandLogo className="text-2xl" />
-          <StudyIllustration />
-          <div>
-            <h1 className="text-2xl font-extrabold text-balance">{site.tagline}</h1>
-            <p className="mt-2 text-muted-foreground">Jawab tiga pertanyaan singkat, lalu mulai dari tryout gratis.</p>
-          </div>
-        </div>
-        <div className="space-y-3">
-          <Button size="lg" className="w-full" onClick={() => setView(1)}>Mulai kenalan</Button>
-          <Button size="lg" variant="outline" className="w-full" onClick={() => enter(() => signInDemo())}>Masuk dengan Google</Button>
-          <button type="button" onClick={() => setView("login")} className="min-h-11 w-full rounded-control text-sm">
-            Sudah punya akun? <span className="font-bold text-primary">Masuk</span>
-          </button>
-        </div>
-      </main>
+      <ThemeSwitch
+        classic={<ClassicIntro onStart={() => setView(1)} onLogin={() => setView("login")} onGoogle={() => enter(() => signInDemo())} />}
+        modern={
+          <main className="flex min-h-dvh flex-col px-6 py-8">
+            <div className="flex flex-1 flex-col items-center justify-center gap-6 text-center">
+              <BrandLogo className="text-2xl" />
+              <StudyIllustration />
+              <div>
+                <h1 className="text-2xl font-extrabold text-balance">{site.tagline}</h1>
+                <p className="mt-2 text-muted-foreground">Jawab tiga pertanyaan singkat, lalu mulai dari tryout gratis.</p>
+              </div>
+            </div>
+            <div className="space-y-3">
+              <Button size="lg" className="w-full" onClick={() => setView(1)}>Mulai kenalan</Button>
+              <Button size="lg" variant="outline" className="w-full" onClick={() => enter(() => signInDemo())}>Masuk dengan Google</Button>
+              <button type="button" onClick={() => setView("login")} className="min-h-11 w-full rounded-control text-sm">
+                Sudah punya akun? <span className="font-bold text-primary">Masuk</span>
+              </button>
+            </div>
+          </main>
+        }
+      />
     );
   }
 
   return (
-    <main className="flex min-h-dvh flex-col px-6 py-4">
+    <main className="focus-width flex min-h-dvh flex-col px-6 py-4">
       <div className="flex items-center gap-3">
         <Button variant="ghost" size="icon" className="-ml-3" aria-label="Kembali" onClick={back}><ArrowLeft aria-hidden /></Button>
         {typeof view === "number" && (

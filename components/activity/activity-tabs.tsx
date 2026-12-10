@@ -44,7 +44,7 @@ function TryoutHistory() {
           />
         </Card>
       )}
-      <ul className="space-y-3">
+      <ul className="space-y-3 classic:lg:grid classic:lg:grid-cols-2 classic:lg:gap-3 classic:lg:space-y-0">
         {rows.map(({ attempt, name, score }) => {
           const done = attempt.submittedAt !== null;
           return (
@@ -125,7 +125,7 @@ function ClassHistory() {
 
 export function ActivityTabs() {
   return (
-    <Tabs defaultValue="tryout" className="-mt-4">
+    <Tabs defaultValue="tryout" className="modern:-mt-4">
       <TabsList aria-label="Aktivitas">
         <TabsTrigger value="tryout">Tryout</TabsTrigger>
         <TabsTrigger value="latsol">Latsol</TabsTrigger>

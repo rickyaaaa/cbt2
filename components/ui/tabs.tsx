@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 export const Tabs = Primitive.Root;
 
 export function TabsList({ className, ...props }: React.ComponentProps<typeof Primitive.List>) {
-  return <Primitive.List className={cn("no-scrollbar -mx-4 flex overflow-x-auto border-b bg-card px-4", className)} {...props} />;
+  return <Primitive.List className={cn("no-scrollbar -mx-4 flex overflow-x-auto border-b bg-card px-4 classic:mx-0 classic:rounded-card classic:border classic:px-2", className)} {...props} />;
 }
 
 export function TabsTrigger({ className, ...props }: React.ComponentProps<typeof Primitive.Trigger>) {

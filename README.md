@@ -16,7 +16,7 @@ Folder `out/` bisa diunggah ke hosting statis mana pun.
 
 ## Skenario Demo 5 Menit
 
-Siapkan dulu: Akun > Reset data demo, lalu Keluar. Pakai lebar HP (390px) atau biarkan di laptop; aplikasi tetap tampil selebar HP.
+Siapkan dulu: Akun > Reset data demo, lalu Keluar. Tema Classic tampil penuh dengan sidebar di laptop; untuk tampilan HP pakai lebar 390px. Tema Modern selalu selebar HP.
 
 1. **Mode tamu (30 detik).** Buka Beranda. Tunjukkan banner, 8 fitur, dan menu Lainnya. Tekan Aktivitas, aplikasi meminta login.
 2. **Masuk (30 detik).** Pilih "Masuk dengan Google" untuk akun dengan riwayat. Pilih "Mulai kenalan" kalau ingin menunjukkan onboarding dan akun kosong.

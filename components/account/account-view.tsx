@@ -26,7 +26,7 @@ type Panel = "profile" | "target" | "theme" | "certificate" | "terms" | "privacy
 const field = "mt-1.5 h-12 w-full rounded-[12px] border bg-card px-4 text-base font-normal";
 
 const themes: { id: ThemeName; name: string; note: string; colors: string[]; radius: string }[] = [
-  { id: "classic", name: "Classic", note: "Biru-putih bersih, kartu dengan bayangan tipis", colors: ["#1d6fe8", "#f59e0b", "#f6f8fb"], radius: "6px" },
+  { id: "classic", name: "Classic", note: "Biru baja, kartu bergaris tipis, sidebar di desktop", colors: ["#4781b0", "#f59e0b", "#e8eef6"], radius: "6px" },
   { id: "modern", name: "Modern", note: "Hijau tua, kartu bergaris, tombol membulat", colors: ["#0e6b56", "#e9b949", "#f3f5f1"], radius: "12px" },
 ];
 

@@ -3,7 +3,9 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { LockKeyhole, PackageOpen, ReceiptText } from "lucide-react";
+import { ProgramCard, PromoCard } from "@/components/classic/promo";
 import { PackageList } from "@/components/purchase/package-list";
+import { ThemeSwitch } from "@/components/theme-switch";
 import { Badge, type BadgeTone } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -38,7 +40,7 @@ function History() {
   const list = transactions.filter((t) => !filter || effectiveStatus(t) === filter);
   return (
     <>
-      <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 py-1" role="group" aria-label="Filter status">
+      <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 py-1 classic:lg:mx-0 classic:lg:px-0" role="group" aria-label="Filter status">
         {statuses.map((s) => (
           <button key={s.id} type="button" aria-pressed={filter === s.id} onClick={() => setFilter(filter === s.id ? null : s.id)}
             className={cn("min-h-11 shrink-0 rounded-full border bg-card px-4 text-sm font-semibold", filter === s.id && "border-primary bg-primary-soft text-primary-strong")}>
@@ -120,13 +122,15 @@ export function PurchaseTabs() {
   const gated = (node: React.ReactNode) => (!hydrated ? <Skeleton className="h-40" /> : user ? node : <LoginPrompt />);
 
   return (
-    <Tabs value={tab} onValueChange={setTab} className="-mt-4">
-      <TabsList aria-label="Pembelian">
+    <Tabs value={tab} onValueChange={setTab} className="modern:-mt-4">
+      <TabsList aria-label="Pembelian" className={hydrated && user ? "" : "classic:hidden"}>
         <TabsTrigger value="beli">Beli Paket</TabsTrigger>
         <TabsTrigger value="riwayat">Riwayat</TabsTrigger>
         <TabsTrigger value="aktif">Paket Aktif</TabsTrigger>
       </TabsList>
-      <TabsContent value="beli"><PackageList /></TabsContent>
+      <TabsContent value="beli" className={hydrated && user ? "" : "classic:pt-0"}>
+        <ThemeSwitch classic={<div className="space-y-4"><PromoCard /><ProgramCard /></div>} modern={<PackageList />} />
+      </TabsContent>
       <TabsContent value="riwayat">{gated(<History />)}</TabsContent>
       <TabsContent value="aktif">{gated(<ActivePackages onBuy={() => setTab("beli")} />)}</TabsContent>
     </Tabs>
